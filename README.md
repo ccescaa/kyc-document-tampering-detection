@@ -206,6 +206,10 @@ See the [T-SROIE test summary](results/experiment/receipts_test_summary.csv), [p
 
 ---
 
+### Threshold calibration on fresh receipts
+
+Run `python docguard.py calibration --root D:/DocGuard_data` to reproduce the follow-up. The stage reads the original development and test page lists and frozen baseline threshold from `--out` (default `results/experiment`). It recreates any missing development histograms, fits one threshold per method on the original 50 development receipts, and freezes the threshold scan and new sample manifest before validation inference. The seed-1 sample excludes previously used receipts by filename and SHA-256 and contains 120 distinct images. Each receipt supplies one probability map per method for both operating thresholds. The [experiment log](results/experiment/LOG.md) records the outcome.
+
 ## 7. Known limitations and threats to validity
 
 - **Subsets, not full data.** We use random subsets for compute reasons, and results are single-seed unless repeated.

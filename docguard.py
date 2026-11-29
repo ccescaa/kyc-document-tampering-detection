@@ -230,7 +230,7 @@ def baseline(root, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["baseline", "receipts", "all"])
+    parser.add_argument("stage", choices=["baseline", "receipts", "calibration", "all"])
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--out", type=Path, default=HERE / "results" / "experiment")
     args = parser.parse_args()
@@ -239,6 +239,14 @@ if __name__ == "__main__":
     out.mkdir(parents=True, exist_ok=True)
     (root / "runs").mkdir(parents=True, exist_ok=True)
     with FileLock(str(root / "runs" / "experiment.lock"), timeout=0):
+        if args.stage == "calibration":
+            from calibration import experiment as calibrate
+
+            destination = out / "calibration"
+            destination.mkdir(exist_ok=True)
+            record_environment(root, destination)
+            calibrate(root, out, destination)
+            raise SystemExit(0)
         record_environment(root, out)
         if args.stage in ["baseline", "all"]:
             baseline(root, out)

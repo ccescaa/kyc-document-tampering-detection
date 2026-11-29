@@ -53,6 +53,50 @@ class ExperimentTests(unittest.TestCase):
                 self.assertTrue((heat[inspected] == 0.5).all())
                 self.assertTrue((heat[~inspected] == 0).all())
 
+    def test_calibration_split_excludes_previous_hashes_and_duplicate_pages(self):
+        from calibration import select_pages
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "train").mkdir()
+            (root / "test").mkdir()
+            names = [f"{i}.jpg" for i in range(121)] + ["dev.jpg", "duplicate.jpg"]
+            for name in names:
+                (root / "train" / name).write_bytes(name.encode())
+            (root / "test" / "previous.jpg").write_bytes(b"0.jpg")
+            (root / "train" / "duplicate.jpg").write_bytes(b"1.jpg")
+            pages, eligible = select_pages(root, names, ["dev.jpg"], ["previous.jpg"])
+            self.assertEqual(eligible, 120)
+            self.assertEqual(len({p["sha256"] for p in pages}), 120)
+            self.assertFalse({"dev.jpg", "0.jpg"} & {p["file"] for p in pages})
+            self.assertEqual(
+                pages, select_pages(root, names[::-1], ["dev.jpg"], ["previous.jpg"])[0]
+            )
+
+    def test_calibrated_decision_requires_positive_f1_interval_and_ap(self):
+        from calibration import decide
+
+        def decision(f1s, ap):
+            rows = []
+            for i, f1 in enumerate(f1s):
+                for method in ("whole", "grid", "ocr"):
+                    rows.append(
+                        dict(
+                            file=str(i),
+                            policy="calibrated",
+                            method=method,
+                            F1=f1 if method == "ocr" else 0.5,
+                            AP=ap if method == "ocr" else 0.5,
+                            IoU=0.5,
+                        )
+                    )
+            return decide(rows)["decision"]
+
+        self.assertIn("Adopt", decision([0.6] * 8, 0.6))
+        self.assertIn("unconfirmed", decision([0.4, 0.7], 0.6))
+        self.assertIn("unconfirmed", decision([0.6] * 8, 0.4))
+        self.assertIn("fusion", decision([0.4] * 8, 0.6))
+
     def test_incomplete_run_names_every_missing_prediction(self):
         with tempfile.TemporaryDirectory() as folder:
             run = Path(folder)

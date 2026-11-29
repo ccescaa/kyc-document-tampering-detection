@@ -171,6 +171,16 @@ def score_page(source, prediction, annotations, cache):
     tmp.replace(cache)
 
 
+def cache_prediction(source, im, annotations, f, detector, ocr):
+    if not f.exists():
+        with Image.open(source) as img:
+            if img.size != (im["width"], im["height"]):
+                raise ValueError(f"Annotation size mismatch: {source.name}")
+        prediction = predict_page(source, detector, ocr)
+        score_page(source, prediction, annotations[im["id"]], f)
+        del prediction
+
+
 def compare(root, out, split, detector, ocr, threshold):
     src = root / "sroie"
     labels = json.loads((src / f"sroie_{split}_1011.json").read_text("utf-8"))
@@ -192,13 +202,7 @@ def compare(root, out, split, detector, ocr, threshold):
         name = im["file_name"]
         source = src / split / name
         f = cache / (Path(name).stem + ".npz")
-        if not f.exists():
-            with Image.open(source) as img:
-                if img.size != (im["width"], im["height"]):
-                    raise ValueError(f"Annotation size mismatch: {name}")
-            prediction = predict_page(source, detector, ocr)
-            score_page(source, prediction, annotations[im["id"]], f)
-            del prediction
+        cache_prediction(source, im, annotations, f, detector, ocr)
         page = {}
         with np.load(f) as z:
             windows = json.loads(str(z["windows"]))
