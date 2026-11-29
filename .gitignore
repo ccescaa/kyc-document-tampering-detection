@@ -228,3 +228,6 @@ runs/
 *.pth.tar
 *.th
 *.npz
+
+# Generated galleries include original document pixels.
+/results/experiment/*.jpg

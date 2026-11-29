@@ -153,7 +153,7 @@ The degradation grid is applied to a fixed 1,000-image subset of the test set to
 
 The original notebook filenames are historical. Notebook 01 (`01_doctamper_inspection.ipynb.ipynb`) contains DocTamper inspection and the T-SROIE crop generator. Notebook 02 (`02_tsroie_masks_and_crops.ipynb`) contains the nine-image TruFor smoke run. Use the scripts below for the measured experiments.
 
-Install the CUDA PyTorch build for your GPU and the packages in `requirements.txt`. Set up a data root with the following inputs using the official TruFor repository, checkpoint and DocTamper reference type files.
+Install the CUDA PyTorch build for your GPU and the packages in `requirements.txt`. Set up the project data root with the official TruFor checkout and checkpoint, the DocTamper reference type files and both datasets. The measured run used [DocTamper on Kaggle](https://www.kaggle.com/datasets/dinmkeljiame/doctamper) and [Tampered-SROIE on Kaggle](https://www.kaggle.com/datasets/kylianronfleuxcorail/tampered-sroie).
 
     ROOT/DocTamper/DocTamperV1-{TrainingSet,TestingSet,FCD}/data.mdb
     ROOT/ref/tampering_types/DocTamperV1-{TestingSet,FCD}.pk
@@ -173,7 +173,34 @@ Use `baseline` or `receipts` in place of `all` for an individual stage. The rece
 
 **Receipts.** Select 50 sorted training-folder filenames with seed 0. Score complete native-coordinate pages, with category-2 polygons rasterized as the positive area. TruFor limits the long edge of the whole-page input to 2048 pixels. Grid inspection uses up to four 512-pixel tiles spread over the page using farthest-point selection. RapidOCR's text detector selects the same number of windows by greedily covering the most previously uncovered text-box centers, with grid fallback. Small images use edge padding without rescaling. Covered pixels average the whole prediction and the mean of overlapping local predictions. Uncovered pixels retain the whole-page score. Each method is charged the shared decode and full-page inference time, plus its own selection, local inference and fusion. One-time model loading, metric computation and writing files are excluded.
 
-**Decision.** Compare mean per-page AP and mean fraction of annotated edit pixels inside the windows. When both improve on the 50 development pages, evaluate the identical configuration on every receipt in the independent test folder. The paired CSV and lowest/highest AP-difference images show when OCR selection helps or hurts. Coverage is measured on positive pages; all-page coverage for whole-image inference is one.
+**Decision.** Compare mean per-page AP and mean fraction of annotated edit pixels inside the windows. When both improve on the 50 development pages, evaluate the identical configuration on every receipt in the independent test folder. The paired CSV and the two cases with the largest AP differences show when OCR selection helps or hurts. The decision file includes a 95% paired bootstrap interval from 5,000 resamples of receipts. Coverage is averaged over pages with edits. Whole-page inference covers the entire image.
+
+---
+
+### Measured results
+
+We fixed the pixel threshold at 0.146118 using 200 DocTamper validation images and verified the first 20 test images against their masks and predictions. The table reports per-page means.
+
+| DocTamper subset | Images | Pixel AP | F1 | IoU |
+| --- | ---: | ---: | ---: | ---: |
+| TestingSet | 500 | 0.240 | 0.195 | 0.147 |
+| TestingSet, edits under 0.5% of page | 187 | 0.105 | 0.068 | 0.048 |
+| FCD | 500 | 0.296 | 0.217 | 0.161 |
+| FCD, edits under 0.5% of page | 25 | 0.111 | 0.067 | 0.054 |
+
+See the [DocTamper summary](results/experiment/baseline_summary.csv), [per-page scores](results/experiment/baseline_pages.csv) and [frozen threshold](results/experiment/threshold.json).
+
+On 50 development receipts, OCR increased local coverage from 64.5% to 88.4% and mean per-page AP from 0.643 to 0.657 relative to grid selection. That triggered evaluation on all 360 T-SROIE test receipts with the same protocol.
+
+| T-SROIE test method | Mean page AP | Mean page F1 | Local edit coverage | Mean seconds per page |
+| --- | ---: | ---: | ---: | ---: |
+| Whole page | 0.559 | 0.458 | | 4.38 |
+| Whole page + grid windows | 0.577 | 0.379 | 59.0% | 4.81 |
+| Whole page + OCR windows | 0.599 | 0.432 | 80.3% | 5.42 |
+
+OCR improved mean page AP by 0.022 versus grid (95% paired bootstrap interval 0.015 to 0.029) and coverage by 21.3 percentage points (18.1 to 24.3), adding 0.61 seconds per page on average. AP rose on 246 test receipts and fell on 114. On X51007846360, OCR covered 75.2 additional percentage points of the edit area while AP fell by 0.344. Coverage measures where the model looked, and AP measures how well it ranked the edited pixels after fusion. Whole-page TruFor achieved the highest mean page F1 at the frozen threshold. These results support keeping OCR as a candidate selector and studying the score fusion and threshold on development pages.
+
+See the [T-SROIE test summary](results/experiment/receipts_test_summary.csv), [paired page results](results/experiment/receipts_test_paired.csv), [paired intervals](results/experiment/decision.json) and [run environment](results/experiment/environment.json). Re-running the experiment generates local visual examples alongside the CSV files.
 
 ---
 
