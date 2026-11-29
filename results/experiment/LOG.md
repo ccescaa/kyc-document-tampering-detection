@@ -10,3 +10,17 @@
 - Keep OCR for window selection. Use development pages to investigate how local and global scores combine, starting with cases where OCR finds more edited pixels and AP falls. Case X51007846360 illustrates the failure on the held-out set (+75.2 percentage points of coverage, -0.344 AP). [Paired page differences](receipts_test_paired.csv)
 
 The [reproduction instructions](../../README.md#6-reproduce-the-frozen-trufor-baseline-and-full-page-experiment) document the data layout, scoring and commands.
+
+## 2026-11-30 — Threshold calibration on 120 fresh T-SROIE receipts
+
+The 12-point threshold scan used the same 50 development receipts for each method. Maximizing mean per-page F1 selected 0.40 for whole-page and OCR-guided inference and 0.50 for grid inference. The original DocTamper threshold was 0.146118. The seed-1 manifest drew 120 pages from the 576 eligible training-folder receipts after excluding all previous development and test filenames and SHA-256 hashes. We froze the manifest and thresholds before holdout inference. [Development scan](calibration/development_scan.csv) · [Configuration](calibration/frozen.json) · [Manifest](calibration/manifest.csv)
+
+| Method | Original F1 | Calibrated F1 | Calibrated IoU | AP at either threshold |
+| --- | ---: | ---: | ---: | ---: |
+| Whole page | 0.433 | 0.503 | 0.383 | 0.529 |
+| Grid | 0.359 | 0.522 | 0.402 | 0.540 |
+| OCR | 0.398 | 0.534 | 0.406 | 0.562 |
+
+The primary comparison met the adoption rule. Calibrated OCR gained 0.031 F1 over calibrated whole-page inference (95% paired bootstrap interval 0.015 to 0.046) and 0.033 AP (0.020 to 0.045). Against calibrated grid inference, the F1 difference was 0.013 (−0.005 to 0.031), and the AP difference was 0.022 (0.012 to 0.032). We adopt the 0.40 operating threshold for this T-SROIE OCR protocol. AP differences between methods come from their probability maps. Calibration changes the operating point on each map. [Summary](calibration/summary.csv) · [Decision and intervals](calibration/decision.json)
+
+Validation covered 120 receipts × three methods × two threshold policies. Every one of the 360 map pairs had identical AP across thresholds. A cache replay reproduced the page CSV, summary CSV and decision JSON byte for byte. [Per-page scores](calibration/pages.csv)
