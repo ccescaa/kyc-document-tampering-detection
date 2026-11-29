@@ -218,3 +218,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# DocGuard: datasets, third-party weights and model outputs stay local
+data/
+weights/
+runs/
+*.mdb
+*.pth
+*.pth.tar
+*.th
+*.npz

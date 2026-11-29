@@ -149,12 +149,31 @@ The degradation grid is applied to a fixed 1,000-image subset of the test set to
 ---
 
 
-## 6. Reproducing the work (Kaggle)
+## 6. Reproduce the frozen TruFor baseline and full-page experiment
 
-1. Attach the DocTamper and Tampered_sroie datasets to a notebook (**Add Input**, paste the dataset URL).
-2. Run notebook 01 (dataset inspection), then 02 (T-SROIE masks and crops).
-3. Notebook 03 (TruFor): turn Internet on, clone `grip-unina/TruFor`, download the weights into `test_docker/weights/trufor.pth.tar`, run `trufor_test.py` from `test_docker/src`. Use `-gpu -1` if no GPU is enabled, and load the checkpoint with `weights_only=False` on recent PyTorch versions.
-4. Files written to `/kaggle/working` disappear when the session resets, so save any exported subsets as a Kaggle dataset.
+The original notebook filenames are historical. Notebook 01 (`01_doctamper_inspection.ipynb.ipynb`) contains DocTamper inspection and the T-SROIE crop generator. Notebook 02 (`02_tsroie_masks_and_crops.ipynb`) contains the nine-image TruFor smoke run. Use the scripts below for the measured experiments.
+
+Install the CUDA PyTorch build for your GPU and the packages in `requirements.txt`. Set up a data root with the following inputs using the official TruFor repository, checkpoint and DocTamper reference type files.
+
+    ROOT/DocTamper/DocTamperV1-{TrainingSet,TestingSet,FCD}/data.mdb
+    ROOT/ref/tampering_types/DocTamperV1-{TestingSet,FCD}.pk
+    ROOT/TruFor/TruFor_train_test/pretrained_models/weights/trufor.pth.tar
+    ROOT/sroie/{train,test}/
+    ROOT/sroie/sroie_{train,test}_1011.json
+
+Run from the repository with a CUDA-enabled Python environment.
+
+```powershell
+python docguard.py all --root D:/DocGuard_data
+```
+
+Use `baseline` or `receipts` in place of `all` for an individual stage. The receipt stage reads the validation threshold in the selected output directory. Override `--out` to change the default `results/experiment`. Existing exported seed-0 manifests under `ROOT/subsets` are checked against the expected keys. Raw export preserves the source image bytes. Keep the same inputs and weights when resuming a run. For a changed dataset, checkpoint or inference configuration use a fresh data root.
+
+**Baseline.** The first 20 selected test keys are checked against images, masks and predictions. The 200 training-split validation keys are sampled uniformly with seed 0. Choose the pixel threshold maximizing pooled validation F1, with ties resolved toward the higher threshold. TestingSet and FCD each use 500 seed-0 keys sampled proportionally by manipulation type with largest-remainder rounding. Summary rows report pooled-pixel and mean-page scores for all images and for edits covering less than 0.5% of the image. AP uses every distinct stored float16 score. Good, median and poor case panels are ranked by fixed-threshold F1.
+
+**Receipts.** Select 50 sorted training-folder filenames with seed 0. Score complete native-coordinate pages, with category-2 polygons rasterized as the positive area. TruFor limits the long edge of the whole-page input to 2048 pixels. Grid inspection uses up to four 512-pixel tiles spread over the page using farthest-point selection. RapidOCR's text detector selects the same number of windows by greedily covering the most previously uncovered text-box centers, with grid fallback. Small images use edge padding without rescaling. Covered pixels average the whole prediction and the mean of overlapping local predictions. Uncovered pixels retain the whole-page score. Each method is charged the shared decode and full-page inference time, plus its own selection, local inference and fusion. One-time model loading, metric computation and writing files are excluded.
+
+**Decision.** Compare mean per-page AP and mean fraction of annotated edit pixels inside the windows. When both improve on the 50 development pages, evaluate the identical configuration on every receipt in the independent test folder. The paired CSV and lowest/highest AP-difference images show when OCR selection helps or hurts. Coverage is measured on positive pages; all-page coverage for whole-image inference is one.
 
 ---
 
