@@ -179,6 +179,8 @@ Use `baseline` or `receipts` in place of `all` for an individual stage. The rece
 
 ### Measured results
 
+See the [experiment log](results/experiment/LOG.md) for the run history and verification.
+
 We fixed the pixel threshold at 0.146118 using 200 DocTamper validation images and verified the first 20 test images against their masks and predictions. The table reports per-page means.
 
 | DocTamper subset | Images | Pixel AP | F1 | IoU |
