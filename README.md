@@ -210,6 +210,22 @@ See the [T-SROIE test summary](results/experiment/receipts_test_summary.csv), [p
 
 Run `python docguard.py calibration --root D:/DocGuard_data` to reproduce the follow-up. The stage reads the original development and test page lists and frozen baseline threshold from `--out` (default `results/experiment`). It recreates any missing development histograms, fits one threshold per method on the original 50 development receipts, and freezes the threshold scan and new sample manifest before validation inference. The seed-1 sample excludes previously used receipts by filename and SHA-256 and contains 120 distinct images. Each receipt supplies one probability map per method for both operating thresholds. The [experiment log](results/experiment/LOG.md) records the outcome.
 
+### Matched DocTamper benchmark
+
+Use the CUDA-enabled environment described above. The benchmark needs the DocTamper TrainingSet LMDB for local U-Net training and the same 500-key TestingSet and FCD exports as the frozen baseline. If the test exports are missing, the existing sampler recreates them from the corresponding LMDBs and reference files. The [DocTamper Kaggle dataset](https://www.kaggle.com/datasets/dinmkeljiame/doctamper) provides the LMDBs. The baseline output directory supplies the frozen TruFor threshold and environment record.
+
+```powershell
+python docguard.py benchmark --root D:/DocGuard_data
+```
+
+The [Phase 2 notebook](https://github.com/ccescaa/kyc-document-tampering-detection/blob/fed9875a4787e625886ff30eae351b7ba5482954/phase2.ipynb) supplies the ResNet34 U-Net recipe. Sample 20,000 TrainingSet keys with seed 42, retain JPEGs and set aside the shuffled 2,000-key validation pool as in the notebook. Select 600 validation and 6,000 training images, checking SHA-256 against both test splits and all other selected images. Use 256-pixel training crops, batch BCE plus Dice, AdamW and a OneCycle schedule for eight epochs. Select the best checkpoint and a pixel threshold by pooled validation F1, preferring the higher threshold within an epoch and the earlier checkpoint across epochs when tied. The local reproduction records its own validation score. Install the benchmark dependency in `requirements.txt` and fetch the pinned ImageNet encoder from the Hugging Face Hub. For offline reuse, place its `model.safetensors` under `ROOT/runs/benchmark_encoder/`.
+
+To use an existing U-Net, pass `--unet-checkpoint PATH` with a nearby `training_manifest.csv` (`split,key,sha256`) and a same-stem JSON recording the Phase 2 commit, architecture, fixed threshold and manifest and checkpoint SHA-256. The benchmark verifies those fields and checks the manifest for overlap. Use `--trufor-only` to populate the TruFor cache ahead of training.
+
+Each model receives the same images and masks under raw, single RGB JPEG Q95 and single RGB JPEG Q75 conditions. Both encodes start from the original, use 4:2:0 chroma subsampling, and preserve pixel coordinates. This single-round setting differs from the official DocTamper multi-round grayscale compression protocol. No threshold is refit on test images. The benchmark writes per-page and pooled metrics and a JPEG robustness plot to `results/experiment/benchmark`. The paired intervals resample original image hashes within each split, retaining duplicate rows in the same cluster. Negative JPEG deltas indicate a drop from the original condition. Downloaded data, checkpoints, and the resumable prediction cache live under the data root.
+
+The measured run is documented in the [experiment log](results/experiment/LOG.md#2026-12-05--matched-trufor-and-u-net-jpeg-robustness). [Benchmark summary](results/experiment/benchmark/summary.csv) · [JPEG robustness plot](results/experiment/benchmark/jpeg_robustness.png)
+
 ## 7. Known limitations and threats to validity
 
 - **Subsets, not full data.** We use random subsets for compute reasons, and results are single-seed unless repeated.

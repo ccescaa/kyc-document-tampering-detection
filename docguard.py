@@ -230,15 +230,26 @@ def baseline(root, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["baseline", "receipts", "calibration", "all"])
+    parser.add_argument("stage", choices=["baseline", "receipts", "calibration", "benchmark", "all"])
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--out", type=Path, default=HERE / "results" / "experiment")
+    parser.add_argument("--unet-checkpoint", type=Path, help="Optional U-Net weights with provenance sidecars")
+    parser.add_argument("--trufor-only", action="store_true", help="Prepare only the TruFor benchmark cache")
     args = parser.parse_args()
+    if args.stage != "benchmark" and (args.unet_checkpoint or args.trufor_only):
+        parser.error("--unet-checkpoint and --trufor-only require the benchmark stage")
+    if args.unet_checkpoint and args.trufor_only:
+        parser.error("--unet-checkpoint cannot be used with --trufor-only")
     root = args.root.resolve()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     (root / "runs").mkdir(parents=True, exist_ok=True)
     with FileLock(str(root / "runs" / "experiment.lock"), timeout=0):
+        if args.stage == "benchmark":
+            from benchmark import run
+
+            run(root, out, external=args.unet_checkpoint, trufor_only=args.trufor_only)
+            raise SystemExit(0)
         if args.stage == "calibration":
             from calibration import experiment as calibrate
 

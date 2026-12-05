@@ -1,0 +1,53 @@
+{
+  "phase2_commit": "fed9875a4787e625886ff30eae351b7ba5482954",
+  "samples_per_split": 500,
+  "conditions": {
+    "raw": null,
+    "jpeg_q95": 95,
+    "jpeg_q75": 75
+  },
+  "jpeg_subsampling": "4:2:0",
+  "jpeg_library": "8.0",
+  "pillow": "12.1.0",
+  "trufor": {
+    "revision": "ae54475df6f41a491d7615100feb19263dec13f7",
+    "weights_sha256": "ac1d90e329a72e0d66e8665e123a19e94bfae3209c3ef8a4f9ca3b91578c7844",
+    "max_side": 2048,
+    "torch": "2.5.1+cu121",
+    "threshold": 0.1461181640625
+  },
+  "bootstrap": {
+    "unit": "SHA-256 of original test image",
+    "seed": 0,
+    "resamples": 5000
+  },
+  "unet": {
+    "source": "local reproduction",
+    "phase2_commit": "fed9875a4787e625886ff30eae351b7ba5482954",
+    "architecture": "resnet34_unet",
+    "selection_seed": 42,
+    "train_seed": 0,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0001,
+    "epochs": 8,
+    "train_count": 6000,
+    "val_count": 600,
+    "encoder_repo": "smp-hub/resnet34.imagenet",
+    "encoder_revision": "7a57b34f723329ff020b3f8bc41771163c519d0c",
+    "encoder_sha256": "6549ccd46a2d20a0a74fca866cfc5c6f9b3672d468b0a92aa94a58545a61103e",
+    "test_set_sha256": "b99be75c0e51d01e313980203323bbf6f73ad870eab12a6804f9a4959e6fdeeb",
+    "torch": "2.5.1+cu121",
+    "implementation_sha256": "968fefdf1d6ae90e48c09ebcd89982fc3468368813ce9f3599dbb2f7c6d25037",
+    "epoch": 8,
+    "train_loss": 0.7360884167931296,
+    "threshold": 0.85,
+    "val_F1": 0.47113919992120123,
+    "val_IoU": 0.3081635685190688,
+    "checkpoint_sha256": "bf6346ade6115663229f9782178d35aee9b6a4049d22f6374e2966f41f85f14a",
+    "manifest_sha256": "9f04233e3c9a102d29fe334ae04a16c94fa85ed2015028794329a77ba9a81252",
+    "metric": "maximum validation pooled pixel F1 on the Phase 2 grid",
+    "segmentation_models_pytorch": "0.6.0"
+  },
+  "test_manifest_sha256": "e05bfbe2eef1672a0362fec6d63b4d660fcd9b4e37cba0cf2b287b4023178da1"
+}

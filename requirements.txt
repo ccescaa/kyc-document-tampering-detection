@@ -15,3 +15,4 @@ timm
 kaggle
 rapidocr-onnxruntime==1.4.4
 filelock
+segmentation-models-pytorch==0.6.0

@@ -24,3 +24,20 @@ The 12-point threshold scan used the same 50 development receipts for each metho
 The primary comparison met the adoption rule. Calibrated OCR gained 0.031 F1 over calibrated whole-page inference (95% paired bootstrap interval 0.015 to 0.046) and 0.033 AP (0.020 to 0.045). Against calibrated grid inference, the F1 difference was 0.013 (−0.005 to 0.031), and the AP difference was 0.022 (0.012 to 0.032). We adopt the 0.40 operating threshold for this T-SROIE OCR protocol. AP differences between methods come from their probability maps. Calibration changes the operating point on each map. [Summary](calibration/summary.csv) · [Decision and intervals](calibration/decision.json)
 
 Validation covered 120 receipts × three methods × two threshold policies. Every one of the 360 map pairs had identical AP across thresholds. A cache replay reproduced the page CSV, summary CSV and decision JSON byte for byte. [Per-page scores](calibration/pages.csv)
+
+## 2026-12-05 — Matched TruFor and U-Net JPEG robustness
+
+We reproduced the Phase 2 ImageNet-initialized ResNet34 U-Net locally using the 6,000 training and 600 validation images in the audited manifest. Validation pooled pixel F1 peaked at **0.4711** in epoch 8, with a threshold of **0.85**. The unmodified TruFor checkpoint used its frozen DocTamper threshold of **0.146118**. The benchmark used the original 500 TestingSet and 500 FCD keys for both models. All 3,000 model pairs received identical image and mask inputs. [Protocol](benchmark/protocol.json) · [Training trace](benchmark/training_log.csv) · [Training manifest](benchmark/training_manifest.csv)
+
+| Test split | Input | TruFor AP | U-Net AP | TruFor F1 | U-Net F1 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| TestingSet | Original | 0.2398 | 0.3252 | 0.1953 | 0.2157 |
+| TestingSet | JPEG Q95 | 0.1600 | 0.2253 | 0.1213 | 0.1195 |
+| TestingSet | JPEG Q75 | 0.1068 | 0.1619 | 0.0844 | 0.0554 |
+| FCD | Original | 0.2962 | 0.4136 | 0.2170 | 0.2860 |
+| FCD | JPEG Q95 | 0.2504 | 0.3783 | 0.1803 | 0.2054 |
+| FCD | JPEG Q75 | 0.2041 | 0.2862 | 0.1348 | 0.0892 |
+
+The table reports averages of per-page pixel metrics. U-Net had higher AP in all six conditions. At Q75, U-Net lost **0.0303** more AP than TruFor on TestingSet (95% paired interval for the extra loss **0.0009 to 0.0603**) and **0.0353** more on FCD (**0.0124 to 0.0577**). TruFor also had higher F1 at the frozen thresholds in both Q75 cohorts. Bootstrap intervals group the 500 test rows by original image SHA-256 into 499 distinct TestingSet images and 494 distinct FCD images. [Metric summary](benchmark/summary.csv) · [Paired estimates](benchmark/paired_changes.csv) · [JPEG robustness plot](benchmark/jpeg_robustness.png)
+
+The original TruFor scores reproduced the previous baseline. Verification checked the training, validation and test hashes for overlap, the 6,000 per-page scores, the 12 cohort summaries, and the cache replay. [Per-page results](benchmark/pages.csv)
