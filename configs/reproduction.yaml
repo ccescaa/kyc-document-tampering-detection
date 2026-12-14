@@ -1,0 +1,14 @@
+protocol: v1
+source: f18365cb63e94ce118afd9b4e0a35001a8f3b684
+selection: original
+seed: 0
+epochs: 12
+batch_size: 32
+validation_count: 1000
+learning_rate: 0.0003
+weight_decay: 0.0001
+checkpoint_every: 100
+trufor_policy: historical
+unet_policy: validation
+additional_unet_threshold: 0.50
+bootstrap_resamples: 5000

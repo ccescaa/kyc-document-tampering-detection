@@ -1,0 +1,54 @@
+{
+  "trufor": {
+    "revision": "ae54475df6f41a491d7615100feb19263dec13f7",
+    "weights_sha256": "ac1d90e329a72e0d66e8665e123a19e94bfae3209c3ef8a4f9ca3b91578c7844",
+    "max_side": 2048,
+    "torch": "2.5.1+cu121",
+    "inference": "2d2fe37b6ad772dcb7f188f2656c9c200ee026d6d815cb5aa4712a0f9230e6db",
+    "env": {
+      "python": "3.12.6",
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 616.56",
+      "packages": {
+        "torch": "2.5.1+cu121",
+        "torchvision": "0.20.1+cu121",
+        "timm": "1.0.24",
+        "numpy": "2.4.1",
+        "Pillow": "12.1.0",
+        "opencv-python": "4.11.0.86",
+        "lmdb": "3.0.0",
+        "segmentation-models-pytorch": "0.6.0",
+        "rapidocr-onnxruntime": "1.4.4",
+        "onnxruntime": "1.32.0",
+        "scikit-learn": "1.8.0",
+        "matplotlib": "3.10.8",
+        "safetensors": "0.7.0",
+        "PyYAML": "6.0.3"
+      }
+    }
+  },
+  "unet": {
+    "sha256": "89d12e8b6b4761a3a4828ecf7b415522ff115ad00f036ab5f802c7b023d378e2",
+    "origin": "local independent reproduction",
+    "inference": "2d2fe37b6ad772dcb7f188f2656c9c200ee026d6d815cb5aa4712a0f9230e6db",
+    "env": {
+      "python": "3.12.6",
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 616.56",
+      "packages": {
+        "torch": "2.5.1+cu121",
+        "torchvision": "0.20.1+cu121",
+        "timm": "1.0.24",
+        "numpy": "2.4.1",
+        "Pillow": "12.1.0",
+        "opencv-python": "4.11.0.86",
+        "lmdb": "3.0.0",
+        "segmentation-models-pytorch": "0.6.0",
+        "rapidocr-onnxruntime": "1.4.4",
+        "onnxruntime": "1.32.0",
+        "scikit-learn": "1.8.0",
+        "matplotlib": "3.10.8",
+        "safetensors": "0.7.0",
+        "PyYAML": "6.0.3"
+      }
+    }
+  }
+}

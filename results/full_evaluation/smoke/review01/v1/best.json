@@ -1,0 +1,19 @@
+{
+  "origin": "local independent reproduction",
+  "encoder_sha256": "6549ccd46a2d20a0a74fca866cfc5c6f9b3672d468b0a92aa94a58545a61103e",
+  "epoch": 2,
+  "loss": 1.9272814691066742,
+  "bce": 0.9525206834077835,
+  "dice": 0.9747607856988907,
+  "threshold": 0.95,
+  "F1": 0.0931834968110419,
+  "IoU": 0.04886862299293189,
+  "lr": 1.572664339471543e-05,
+  "seconds": 2.6590561000048183,
+  "peak_mib": 2159,
+  "model_sha256": "eeda76426b7e361cb856dff887b8136583b8f8d5d5cef4d685fe17922afa5f4f",
+  "best_epoch": 2,
+  "weights": "8be348a8299be2536ee623667d58f13173de393acd8800de9c2471bcbf66e1fa",
+  "history": "9a74c7b7c47b541478531a406d36cd53b2d1541c194b83fc7afb7ced9627e3cb",
+  "spec": "143713efdd1b20e3cb598054ec468de77ea95e4ea2f081bcf6512032662dff59"
+}

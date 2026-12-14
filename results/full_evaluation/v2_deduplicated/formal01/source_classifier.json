@@ -1,0 +1,39 @@
+{
+  "features": [
+    "size",
+    "quant_mean",
+    "quant_std",
+    "r_mean",
+    "g_mean",
+    "b_mean",
+    "intensity_std",
+    "black_fraction",
+    "white_fraction",
+    "laplacian_var"
+  ],
+  "n": 9000,
+  "labels": [
+    "test",
+    "fcd",
+    "scd"
+  ],
+  "balanced_accuracy": 0.8616388888888888,
+  "folds": 3,
+  "confusion": [
+    [
+      3093,
+      22,
+      885
+    ],
+    [
+      4,
+      1996,
+      0
+    ],
+    [
+      559,
+      0,
+      2441
+    ]
+  ]
+}

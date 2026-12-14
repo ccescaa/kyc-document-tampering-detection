@@ -11,12 +11,16 @@ This phase covers the exploratory analysis, structural verification, and initial
 
 ## 2. Deliverables & Notebooks
 
-### `01_doctamper_inspection.ipynb` — DocTamper LMDB Analysis
+### `01_doctamper_inspection.ipynb.ipynb` — DocTamper LMDB Analysis
 * **Environment & Dependencies:** Configured LMDB reading support (`lmdb`, `numpy`, `cv2`/`PIL`) to parse read-only database environments.
 * **Split Verification:** Audited the available dataset splits (`DocTamperV1-TrainingSet`, `DocTamperV1-TestingSet`, `DocTamperV1-FCD`, `DocTamperV1-SCD`).
 * **Schema & Key-Value Decoding:** Inspected LMDB cursor entries and key naming conventions (e.g., `image-000000000`), verifying raw byte decoding into `512x512x3` RGB tensors and checking entry counts against expected sample counts.
 
-### `02_tsroie_masks_and_crops.ipynb` — tSROIE Masks & Crops Generation
+### T-SROIE masks and crops (later cells of notebook 01)
 * **Annotation Parsing:** Extracted tampered region coordinates/bounding boxes from the Tampered-SROIE dataset.
 * **Binary Mask Generation:** Converted region annotations into pixel-level binary ground-truth masks highlighting manipulated areas on receipts/documents.
 * **Patch & Crop Extraction:** Generated standardized image crops alongside their corresponding mask crops to handle varying document resolutions and preserve local tampering artifacts.
+
+### TruFor smoke run
+
+The file `02_tsroie_masks_and_crops.ipynb` contains the original four-image inference check and five additional images scored against their masks.

@@ -1,0 +1,18 @@
+{
+  "identical": true,
+  "fields": [
+    "epoch",
+    "loss",
+    "bce",
+    "dice",
+    "F1",
+    "IoU",
+    "threshold",
+    "model_sha256",
+    "best_epoch",
+    "lr"
+  ],
+  "epochs": 2,
+  "final_state": "eeda76426b7e361cb856dff887b8136583b8f8d5d5cef4d685fe17922afa5f4f",
+  "best_epoch": 2
+}
