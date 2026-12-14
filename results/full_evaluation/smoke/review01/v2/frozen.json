@@ -1,0 +1,32 @@
+{
+  "validation_keys": [
+    4165,
+    36463,
+    91506,
+    28221,
+    34671,
+    5695,
+    49823,
+    9358,
+    90198,
+    105518,
+    74341,
+    41245,
+    85909,
+    82240,
+    69352,
+    59470
+  ],
+  "manifest": "b63a855df1ce5351f95c519c0d63a05d55f52000d4f6f50a2d166bcf44b458ce",
+  "selection": "Pooled F1 on validation, ascending grid, first maximum. Historical TruFor uses >=.",
+  "unet": {
+    "fixed": 0.95,
+    "val_F1": 0.07591354535145474,
+    "epoch": 2
+  },
+  "trufor": {
+    "fixed": 0.3,
+    "val_F1": 0.07952366321633275,
+    "reference": 0.1461181640625
+  }
+}

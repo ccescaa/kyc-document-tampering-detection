@@ -1,0 +1,48 @@
+{
+  "development": {
+    "delta_AP": {
+      "mean": 0.013745810894840562,
+      "paired_bootstrap_95pct": [
+        -0.004001786470594084,
+        0.030252610720248062
+      ],
+      "positive_pages": 35,
+      "negative_pages": 15,
+      "tied_pages": 0
+    },
+    "delta_coverage": {
+      "mean": 0.23876212194385463,
+      "paired_bootstrap_95pct": [
+        0.1667927262419717,
+        0.3114195295514205
+      ],
+      "positive_pages": 35,
+      "negative_pages": 5,
+      "tied_pages": 10
+    }
+  },
+  "held_out": {
+    "delta_AP": {
+      "mean": 0.022103697439808438,
+      "paired_bootstrap_95pct": [
+        0.015133156070495448,
+        0.029162629285187577
+      ],
+      "positive_pages": 246,
+      "negative_pages": 114,
+      "tied_pages": 0
+    },
+    "delta_coverage": {
+      "mean": 0.21266304740187228,
+      "paired_bootstrap_95pct": [
+        0.18117442704357611,
+        0.2432305097574818
+      ],
+      "positive_pages": 244,
+      "negative_pages": 45,
+      "tied_pages": 71
+    }
+  },
+  "held_out_triggered": true,
+  "next_step": "Continue OCR-guided localization. Compare the benefit with its measured latency."
+}

@@ -1,0 +1,28 @@
+{
+  "scope": "formal",
+  "counts": {
+    "robustness": 20000,
+    "generalization": 21774
+  },
+  "hashes": {
+    "all_text.csv": "29dfa8c8d425cf3d612351ad5f916601245d6841babc383c05519586faf50a3c",
+    "all_text_pages.csv": "842c07511b4fe6804654284485d50b85f99900b7f1b303c7d3af7b3e74355833",
+    "cases.csv": "588c51df683fe950f58c6aefe2f7af260b74d284917696efbe69459b94cf9f49",
+    "clean_crops.csv": "7f59bc1f7bf3326cd9323de16ebfa2d7488e4477021b63dab45d57a2d371955e",
+    "drops.csv": "64d972a0c82725f688a5f70a7c8960a2556dd56fafd327098eb47927b6a499fa",
+    "false_alarms.csv": "cd1ee1da088bd843f5f57e4726b579ece127a4ced7348c7612203f1caa553cf2",
+    "ocr.csv": "fa9ce111c3b627ebbddc67e7ec9f111014095e055c2f591a11f8b0fbd0f6747f",
+    "ocr_ci.csv": "eda9af97ad1f351b7020f3077347c8f4ba1415e91e0aee002a1f7e17b5b95b91",
+    "ocr_development_scan.csv": "e2bbe6258cd09e9b93d559fb5e976d03595825d15c33773ffcd28d13f3d1024d",
+    "ocr_pages.csv": "4cce7d5bfb3527ed29f3a18db1024ac9afc65130e6ac77efcc202b54ebc83315",
+    "pages.csv": "4fdb3b2fd31c5aecf92a5c99e73c01576c16a12fd24e2de99892e3e7247e05f5",
+    "paired_ci.csv": "73f79268a81254fcb8c95b124b35c7d0c7bef65977cad4767dc5c7404d4fe2c0",
+    "source_predictions.csv": "732c3f2566b011a5a582e4f75460e47c2ca76fd1c51d8ab71cc3c484fbdb96e5",
+    "summary.csv": "381371cb32d53a714831e09fd2ff843a926f23b1a07bf9bf9c0c73e6ae8da7e2",
+    "training.csv": "64591caf3e4d04872c577e37922d010a9badaaff06896ec98dbb6618f42c1e14"
+  },
+  "paired_inputs": true,
+  "seal": "b63a855df1ce5351f95c519c0d63a05d55f52000d4f6f50a2d166bcf44b458ce",
+  "model_hashes": "dbd1f6ec01108bfb7d1537c5caa2d7934c2bc8f031f123e59e700e8d6187b908",
+  "thresholds": "5f7dbd113a6ac2f666e9471ff7836436337f1fe2c6baff504091fb54d5584adb"
+}

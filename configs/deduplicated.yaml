@@ -1,0 +1,14 @@
+protocol: v2
+source: f18365cb63e94ce118afd9b4e0a35001a8f3b684
+selection: test_then_validation_then_train_by_sha256
+seed: 0
+epochs: 12
+batch_size: 32
+validation_count: 1000
+learning_rate: 0.0003
+weight_decay: 0.0001
+checkpoint_every: 100
+trufor_policy: validation
+unet_policy: validation
+additional_trufor_threshold: 0.1461181640625
+bootstrap_resamples: 5000

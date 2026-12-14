@@ -218,3 +218,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# DocGuard: datasets, third-party weights and model outputs stay local
+data/
+weights/
+runs/
+*.mdb
+*.pth
+*.pth.tar
+*.th
+*.npz
+
+# Generated galleries include original document pixels.
+/results/experiment/*.jpg
+
+# Phase 2 predictions, input galleries and device state are local only.
+*.pt
+/results/full_evaluation/**/*.jpg
+/results/full_evaluation/**/*.tmp
+/results/full_evaluation/**/*.npz

@@ -1,0 +1,9 @@
+# Preserve the exact bytes used by protocol.json's SHA-256 fingerprints.
+/unet_training.py -text whitespace=cr-at-eol
+/results/experiment/benchmark/training_manifest.csv -text whitespace=cr-at-eol
+/full_eval/*.py text eol=lf
+/configs/*.yaml text eol=lf
+/results/full_evaluation/**/*.csv -text whitespace=cr-at-eol
+/results/full_evaluation/**/*.json text eol=lf
+/results/experiment/**/*.json -text whitespace=cr-at-eol
+/results/experiment/**/*.csv -text whitespace=cr-at-eol
