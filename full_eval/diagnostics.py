@@ -15,7 +15,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from experiment_metrics import score
+from core.experiment_metrics import score
 
 from .common import OLD, digest, fingerprint, key, load, rows, save, table
 from .data import Reader, sha
@@ -170,8 +170,8 @@ def controls(ctx):
 
 
 def receipts(ctx):
-    from calibration import fit_thresholds
-    from receipts import METHODS
+    from experiments.calibration import fit_thresholds
+    from experiments.receipts import METHODS
 
     old = ctx.log.root / "runs"
     dev = sorted({r["file"] for r in rows(OLD / "receipts_train_pages.csv")})

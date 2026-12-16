@@ -1,4 +1,4 @@
-"""Run the documented baseline and full-page receipt comparisons."""
+"""Run DocGuard baseline, receipt and formal evaluation stages."""
 
 import argparse
 import csv
@@ -16,8 +16,8 @@ from filelock import FileLock
 import numpy as np
 from PIL import Image
 
-from sampling import stratified_ids
-from experiment_metrics import curves, gallery, histogram, score, write_csv
+from core.sampling import stratified_ids
+from core.experiment_metrics import curves, gallery, histogram, score, write_csv
 
 HERE = Path(__file__).resolve().parent
 
@@ -58,8 +58,8 @@ def read_rows(path):
         return list(csv.DictReader(handle))
 
 
-def call(script, *args):
-    subprocess.run([sys.executable, str(HERE / script), *map(str, args)], check=True)
+def call(module, *args):
+    subprocess.run([sys.executable, "-m", module, *map(str, args)], cwd=HERE, check=True)
 
 
 def expected_keys(root, split, count):
@@ -80,7 +80,7 @@ def dataset(root, split, count):
     manifest = folder / "meta.csv"
     if not manifest.exists():
         call(
-            "prepare_data.py",
+            "experiments.prepare_data",
             "--data_root",
             root / "DocTamper",
             "--ref_root",
@@ -137,7 +137,7 @@ def baseline(root, out):
         ]
         if limit:
             args += ["--limit", limit]
-        call("run_baseline.py", *args)
+        call("experiments.run_baseline", *args)
         return run_root / folder.name
 
     test, records = dataset(root, "TestingSet", 500)
@@ -251,12 +251,12 @@ if __name__ == "__main__":
     (root / "runs").mkdir(parents=True, exist_ok=True)
     with FileLock(str(root / "runs" / "experiment.lock"), timeout=0):
         if args.stage == "benchmark":
-            from benchmark import run
+            from experiments.benchmark import run
 
             run(root, out, external=args.unet_checkpoint, trufor_only=args.trufor_only)
             raise SystemExit(0)
         if args.stage == "calibration":
-            from calibration import experiment as calibrate
+            from experiments.calibration import experiment as calibrate
 
             destination = out / "calibration"
             destination.mkdir(exist_ok=True)
@@ -267,6 +267,6 @@ if __name__ == "__main__":
         if args.stage in ["baseline", "all"]:
             baseline(root, out)
         if args.stage in ["receipts", "all"]:
-            from receipts import experiment
+            from experiments.receipts import experiment
 
             experiment(root, out)

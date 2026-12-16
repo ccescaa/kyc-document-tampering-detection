@@ -2,8 +2,8 @@
 
 import numpy as np
 
-from experiment_metrics import BINS, curves, histogram
-from unet_training import THRESHOLDS
+from core.experiment_metrics import BINS, curves, histogram
+from core.unet_training import THRESHOLDS
 
 HISTORICAL = 0.1461181640625
 GRID = np.array(THRESHOLDS, dtype=np.float64)

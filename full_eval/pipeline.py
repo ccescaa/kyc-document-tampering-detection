@@ -89,7 +89,7 @@ class Context:
             grid_count=len(self.grid),
             cross_count=len(self.cross),
             training_code=fingerprint(
-                "full_eval/training.py", "unet_training.py", "full_eval/metrics.py"
+                "full_eval/training.py", "core/unet_training.py", "full_eval/metrics.py"
             ),
             validation_count=len(self.val),
             grid_hash=report["grid_hash"],

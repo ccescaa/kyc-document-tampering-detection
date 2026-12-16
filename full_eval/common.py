@@ -134,8 +134,8 @@ class Log:
             source=fingerprint(
                 *sorted(p.relative_to(HERE) for p in (HERE / "full_eval").glob("*.py")),
                 "docguard.py",
-                "detector.py",
-                "unet_training.py",
+                "core/detector.py",
+                "core/unet_training.py",
             ),
             dirty=git(
                 "status", "--porcelain", "--", "*.py", "configs", "requirements.txt"

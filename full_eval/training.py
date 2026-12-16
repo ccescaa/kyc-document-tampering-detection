@@ -11,7 +11,7 @@ from safetensors.torch import load_file
 from torch.nn import functional as F
 from torch.utils.data import DataLoader
 
-from unet_training import (
+from core.unet_training import (
     ENCODER_SHA256,
     TrainingImages,
     init_worker,

@@ -9,7 +9,11 @@ From the repository root on Python 3.12, run `python verify_publication.py`. It 
 | [Manifests](../results/full_evaluation/manifests/) | Keys, dimensions, tampered area, source hashes, grid, validation selection, exclusions and duplicates |
 | [V1](../results/full_evaluation/v1_reproduction/formal01/) and [V2](../results/full_evaluation/v2_deduplicated/formal01/) | Training histories, model and data fingerprints, scores, controls and plots |
 | [Comparison](../results/full_evaluation/comparison/formal01/) | Cross-protocol checks, all metrics and paired differences |
-| [Historical runs](../results/experiment/LOG.md) and [smoke checks](../results/full_evaluation/smoke/review01/) | Pilot experiments, calibration and interruption checks. Keep these separate from formal scores. |
+| [Historical runs](../results/experiment/LOG.md) and [smoke checks](https://github.com/ccescaa/kyc-document-tampering-detection/tree/1674e5a87ffb8ab5598ee83f26a22207c21a6d71/results/full_evaluation/smoke/review01/) | Pilot experiments, calibration and interruption checks. Keep these separate from formal scores. |
+
+The [original formal01 snapshot](https://github.com/ccescaa/kyc-document-tampering-detection/tree/1674e5a87ffb8ab5598ee83f26a22207c21a6d71) preserves the source paths and fingerprints used for publication, including the archived smoke outputs. The reorganized modules have new source fingerprints. Use fresh run IDs and a separate data root for new measurements. Keep the published manifests and results unchanged.
+
+Run commands from the repository root. The CLI loads [V1](../configs/reproduction.yaml) and [V2](../configs/deduplicated.yaml) automatically. Use `python docguard.py full --help` to inspect formal options. For standalone baseline tools, use `python -m experiments.prepare_data --help`, `python -m experiments.run_baseline --help` and `python -m experiments.evaluate --help`.
 
 ## Measured environment
 
@@ -20,7 +24,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install torch==2.5.1+cu121 torchvision==0.20.1+cu121 --index-url https://download.pytorch.org/whl/cu121
 python -m pip install -r requirements-formal01.txt
-python -m pytest -q test_experiment.py tests
+python -m pytest -q tests
 python -c "import torch, cv2; print(torch.__version__, torch.cuda.is_available(), cv2.__version__)"
 ```
 
@@ -37,7 +41,7 @@ Use a separate local data directory. The snapshot provides derived data and link
 
 ## Running the experiments
 
-Use a fresh clone for new measurements. Keep the published historical tables and create the full-page OCR caches separately. The receipt stage needs the archived baseline threshold. It does not require re-running the historical 500-image benchmark. Run the following from the repository root. Change the example root if necessary.
+Use a fresh clone for new measurements. The formal run logger invokes `nvidia-smi` and reads installed package versions even during `prepare` and `audit`. Run these stages in the configured NVIDIA environment. The offline verifier above has no GPU dependency. Keep the published historical tables and create the full-page OCR caches separately. The receipt stage needs the archived baseline threshold. It does not require re-running the historical 500-image benchmark. Run the following from the repository root. Change the example root if necessary.
 
 ```powershell
 $root = "D:/DocGuard_data"

@@ -9,7 +9,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
-from benchmark import trufor_setup, unet_factory
+from experiments.benchmark import trufor_setup, unet_factory
 
 from .cli import Interrupted
 from .common import OLD, fingerprint, freeze, key, save
@@ -193,9 +193,9 @@ def predictors(ctx, info):
     signature = fingerprint(
         "full_eval/inference.py",
         "full_eval/metrics.py",
-        "detector.py",
-        "unet_training.py",
-        "benchmark.py",
+        "core/detector.py",
+        "core/unet_training.py",
+        "experiments/benchmark.py",
     )
     specs = {
         "trufor": tr,

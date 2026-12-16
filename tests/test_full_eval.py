@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 import torch
 
-from benchmark import cluster_ci
+from experiments.benchmark import cluster_ci
 from full_eval.analysis import estimates, occurrences
 from full_eval.cli import arguments
 from full_eval.common import freeze, table

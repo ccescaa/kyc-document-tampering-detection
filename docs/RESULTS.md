@@ -1,7 +1,7 @@
 # Where the two detectors fail
 
 **Run formal01 · 14 December 2026**
-[Reproduction guide](REPRODUCE.md) · [Paired results](../results/full_evaluation/comparison/formal01/head_to_head.csv) · [All metrics](../results/full_evaluation/comparison/formal01/protocols.csv) · [中文实验记录](EXPERIMENT_LOG.md)
+[Reproduction guide](REPRODUCE.md) · [Paired results](../results/full_evaluation/comparison/formal01/head_to_head.csv) · [All metrics](../results/full_evaluation/comparison/formal01/protocols.csv) · [Experiment log](history/EXPERIMENT_LOG.md)
 
 ## 1. Document source changes the ranking
 
