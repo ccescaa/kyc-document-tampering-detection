@@ -1,3 +1,5 @@
+# Exploratory data preparation
+
 This phase covers the exploratory analysis, structural verification, and initial preprocessing of the document tampering datasets used in the project (**DocTamper** and **Tampered-SROIE**).
 
 ---
@@ -14,10 +16,10 @@ This phase covers the exploratory analysis, structural verification, and initial
 ### [Notebook 01](../notebooks/01_doctamper_and_tsroie_preparation.ipynb) — DocTamper LMDB Analysis
 * **Environment & Dependencies:** Configured LMDB reading support (`lmdb`, `numpy`, `cv2`/`PIL`) to parse read-only database environments.
 * **Split Verification:** Audited the available dataset splits (`DocTamperV1-TrainingSet`, `DocTamperV1-TestingSet`, `DocTamperV1-FCD`, `DocTamperV1-SCD`).
-* **Schema & Key-Value Decoding:** Inspected LMDB cursor entries and key naming conventions (e.g., `image-000000000`), verifying raw byte decoding into `512x512x3` RGB tensors and checking entry counts against expected sample counts.
+* **Schema & Key-Value Decoding:** Inspected LMDB cursor entries and key naming conventions (e.g., `image-000000000`), checking sample counts and decoding examples into 512 × 512 × 3 arrays. Notebook 01 surveys up to 2,000 records per source with seed 0. The [formal scanner](../full_eval/data.py) separately samples with seed 42 and explicitly converts OpenCV BGR to RGB. See the [formal splits](DATA_AUDIT.md).
 
 ### T-SROIE masks and crops (later cells of notebook 01)
-* **Annotation Parsing:** Extracted tampered region coordinates/bounding boxes from the Tampered-SROIE dataset.
+* **Annotation Parsing:** Extracted tampered region coordinates and segmentation polygons from the Tampered-SROIE dataset.
 * **Binary Mask Generation:** Converted region annotations into pixel-level binary ground-truth masks highlighting manipulated areas on receipts/documents.
 * **Patch & Crop Extraction:** Generated standardized image crops alongside their corresponding mask crops to handle varying document resolutions and preserve local tampering artifacts.
 

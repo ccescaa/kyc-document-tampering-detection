@@ -11,7 +11,9 @@ From the repository root on Python 3.12, run `python verify_publication.py`. It 
 | [Comparison](../results/full_evaluation/comparison/formal01/) | Cross-protocol checks, all metrics and paired differences |
 | [Historical runs](../results/experiment/LOG.md) and [smoke checks](https://github.com/ccescaa/kyc-document-tampering-detection/tree/1674e5a87ffb8ab5598ee83f26a22207c21a6d71/results/full_evaluation/smoke/review01/) | Pilot experiments, calibration and interruption checks. Keep these separate from formal scores. |
 
-The [original formal01 snapshot](https://github.com/ccescaa/kyc-document-tampering-detection/tree/1674e5a87ffb8ab5598ee83f26a22207c21a6d71) preserves the source paths and fingerprints used for publication, including the archived smoke outputs. The reorganized modules have new source fingerprints. Use fresh run IDs and a separate data root for new measurements. Keep the published manifests and results unchanged.
+For the [extended audit](RESULTS.md#6-what-the-audit-established), install the formal dependencies or use an existing environment with NumPy, PyYAML, OpenCV, LMDB, Pillow, filelock and requests. Run `python -m full_eval.audit_publication` after the standard-library verifier. This replays statistics from published tables without reading a database or launching inference.
+
+The [original formal01 snapshot](https://github.com/ccescaa/kyc-document-tampering-detection/tree/1674e5a87ffb8ab5598ee83f26a22207c21a6d71) preserves the original source paths and archived smoke outputs. Reconstructing the stored inference fingerprint requires CRLF for the original `benchmark.py`. The reorganized modules have new source fingerprints. Use fresh run IDs and a separate data root for new measurements. Keep the published manifests and results unchanged.
 
 Run commands from the repository root. The CLI loads [V1](../configs/reproduction.yaml) and [V2](../configs/deduplicated.yaml) automatically. Use `python docguard.py full --help` to inspect formal options. For standalone baseline tools, use `python -m experiments.prepare_data --help`, `python -m experiments.run_baseline --help` and `python -m experiments.evaluate --help`.
 

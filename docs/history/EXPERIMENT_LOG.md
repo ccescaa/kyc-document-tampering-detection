@@ -1,5 +1,7 @@
 # DocGuard experiment log
 
+> This is a historical operator log. See the [audit findings](../RESULTS.md#6-what-the-audit-established) for the independently checkable results, archive evidence and limits on reconstructing local events.
+
 **2026-12-14.** The earlier entries below preserve the original state at Checkpoint 3. The formal run ID is `formal01`.
 
 ## Formal run formal01
