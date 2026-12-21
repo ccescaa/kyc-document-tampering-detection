@@ -1,0 +1,46 @@
+{
+  "protocols": {
+    "v1": {
+      "best_weights": "c94e270ccd3031a98cca953f642cfadc582207f037c958c913cc8f53878b9b15",
+      "recovery": {
+        "step-00006572-11.pth": "132321db7a8fedb8c6f71f92afa40cb85542ca55111c65868739fa7449fd3883",
+        "step-00006624-12.pth": "aa22fe9de34ef9614ce850856629a88fae5839b543f1f8a28b3095219f76ce42"
+      },
+      "tables": 15,
+      "predictions": 41774,
+      "figures": {
+        "area.png": "aaf005e48353aede994d9c76d161766b350c943f8d75f2abd05993d3b48b6825",
+        "cases_jpeg75.jpg": "c5e32bee336ca1d4ebd1aa27898697fdfdab348a8dba65c3584ed67b558338f1",
+        "cases_original.jpg": "adcb825887f2ff6b9f99154d7b9ae4f2ae4b03625a6eefcdef20ee10669c1042",
+        "domains.png": "732dd5388ad2e39cb281bfcc74a6a295774a8e27aa8988717ed5c20458afc5f3",
+        "jpeg.png": "fd2aed1072f5147d96665b3d46fedccc053585d8bd196abb77f417f3a3ad2b14",
+        "ocr.png": "5b73603a4ff96a363b056863fef8613f86903b3c58bc8e639647206cd3af963d",
+        "resize_blur.png": "c535634049c6444e4fbb572933c0685c3dbec968abf9d6a7bf80299dd0418398"
+      },
+      "paired_input_hash": "e47e5ae214c99c8e13bfd92291c86d8f99f13529bf18abc3a7c0334c24d9cdef"
+    },
+    "v2": {
+      "best_weights": "f77926dfeddf4e37802a28dae28dd289b8abecb92c2aabdbc5c03fa182100282",
+      "recovery": {
+        "step-00006297-11.pth": "70fd2f73deb1be8ad1bc02854b385078b90e5cf8b04d67d759dd1bd6b97a0f02",
+        "step-00006324-12.pth": "951a208bb4024d9bf18de92d4f0e0faacfdae4d5ce2c55aaa8e53d997b798ffc"
+      },
+      "tables": 15,
+      "predictions": 41774,
+      "figures": {
+        "area.png": "fe5c621debd345a6c8f77b43a2c0ded28da0052feeaefd6cc629ef4716d654cb",
+        "cases_jpeg75.jpg": "6ae65efbdc9385cd7280f7de292502e20120ab6deb674cf127768c137f024724",
+        "cases_original.jpg": "45080058d3718cbbbca615debb74667026d7a4ba01a4e143c96dec6d5c165cf5",
+        "domains.png": "3733461ec1b5c79d9440dfa35d6478ab7d0dbdf95c91097c73d240095534ca58",
+        "jpeg.png": "87e0fbe266000f081856fd475d05fea36185a10569722f190f9ba6a32493c55d",
+        "ocr.png": "723c839e5c57abdcb26e70922df2cf70b2ba734634fbde602d5f0cc89c5e978b",
+        "resize_blur.png": "34b1f847e3299837a02ea852f1c5ca5b813e2c471ce621acdf9efe99e1dd9e92"
+      },
+      "paired_input_hash": "e47e5ae214c99c8e13bfd92291c86d8f99f13529bf18abc3a7c0334c24d9cdef"
+    }
+  },
+  "same_inputs": true,
+  "resamples": 5000,
+  "head_to_head_sha256": "4dd65771fc67a7de7004518b4124c42b8b7e7538b404fc54abee99221224cb43",
+  "protocols_sha256": "1f3e7aaad019511d6d1743491aaddf3988235714e899d826264d77d034055a23"
+}

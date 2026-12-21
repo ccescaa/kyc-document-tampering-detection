@@ -1,0 +1,84 @@
+{
+  "v1": {
+    "counts": {
+      "train": 17675,
+      "val": 2000,
+      "excluded_nonjpeg": 325,
+      "test": 4000,
+      "fcd": 2000,
+      "scd": 3000
+    },
+    "duplicates": {
+      "train": 525,
+      "val": 7,
+      "test": 39,
+      "fcd": 55,
+      "scd": 4
+    },
+    "overlaps": {
+      "train__val": 110,
+      "train__test": 157,
+      "train__fcd": 0,
+      "train__scd": 0,
+      "train__sroie": 0,
+      "val__test": 27,
+      "val__fcd": 0,
+      "val__scd": 0,
+      "val__sroie": 0,
+      "test__fcd": 0,
+      "test__scd": 0,
+      "test__sroie": 0,
+      "fcd__scd": 0,
+      "fcd__sroie": 0,
+      "scd__sroie": 0
+    },
+    "train_vs_first_1000_val": 58
+  },
+  "v2": {
+    "counts": {
+      "train": 16883,
+      "val": 1966,
+      "test": 4000,
+      "fcd": 2000,
+      "scd": 3000
+    },
+    "duplicates": {
+      "train": 0,
+      "val": 0,
+      "test": 39,
+      "fcd": 55,
+      "scd": 4
+    },
+    "overlaps": {
+      "train__val": 0,
+      "train__test": 0,
+      "train__fcd": 0,
+      "train__scd": 0,
+      "train__sroie": 0,
+      "val__test": 0,
+      "val__fcd": 0,
+      "val__scd": 0,
+      "val__sroie": 0,
+      "test__fcd": 0,
+      "test__scd": 0,
+      "test__sroie": 0,
+      "fcd__scd": 0,
+      "fcd__sroie": 0,
+      "scd__sroie": 0
+    },
+    "train_vs_first_1000_val": 0
+  },
+  "receipts": {
+    "test": 360,
+    "usable": 351,
+    "crops": 1887,
+    "edited": 1236,
+    "clean": 651
+  },
+  "seal": "b63a855df1ce5351f95c519c0d63a05d55f52000d4f6f50a2d166bcf44b458ce",
+  "grid_hash": "42e4b90733662ef04e8bd4923eaecd90bd57ceee9da1f969b7a23e48e65dd9d7",
+  "removed": {
+    "val": 34,
+    "train": 792
+  }
+}

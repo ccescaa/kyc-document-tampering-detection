@@ -1,0 +1,28 @@
+{
+  "scope": "formal",
+  "counts": {
+    "robustness": 20000,
+    "generalization": 21774
+  },
+  "hashes": {
+    "all_text.csv": "29dfa8c8d425cf3d612351ad5f916601245d6841babc383c05519586faf50a3c",
+    "all_text_pages.csv": "842c07511b4fe6804654284485d50b85f99900b7f1b303c7d3af7b3e74355833",
+    "cases.csv": "94e328240df4e65d7aeb644ce248657ec638f96cee41e2bfbe4aa909a5f19667",
+    "clean_crops.csv": "693149217dbf9ca8ad3eb7b9c8fba9bee27ad0b113a225a3abdce50390b3a4c3",
+    "drops.csv": "742c164fc4ac7ddc4a63f3a4ceb9880f7c99518ae89d8f0e35ef726d4721ac71",
+    "false_alarms.csv": "04b84704333da7de7cb1ad713f90a0738d8f3ff95cba3017d981acee8b850090",
+    "ocr.csv": "fa9ce111c3b627ebbddc67e7ec9f111014095e055c2f591a11f8b0fbd0f6747f",
+    "ocr_ci.csv": "eda9af97ad1f351b7020f3077347c8f4ba1415e91e0aee002a1f7e17b5b95b91",
+    "ocr_development_scan.csv": "e2bbe6258cd09e9b93d559fb5e976d03595825d15c33773ffcd28d13f3d1024d",
+    "ocr_pages.csv": "4cce7d5bfb3527ed29f3a18db1024ac9afc65130e6ac77efcc202b54ebc83315",
+    "pages.csv": "2e0722851b7d235d163addbbc4195939e7799f1f2abcbf1409d52096251d13e0",
+    "paired_ci.csv": "58be7a5d65ae5a61a30abd87677f69eef747589816724022a260f825a1aa98cd",
+    "source_predictions.csv": "732c3f2566b011a5a582e4f75460e47c2ca76fd1c51d8ab71cc3c484fbdb96e5",
+    "summary.csv": "e79880f643bae07105aa1113ed13752e8885d61ca19e3be1f74140ef1fe2487e",
+    "training.csv": "192f2f4b85fdf03ef1cba7b76383ec63f9b34f306f8ee8a1e65f779ec3265820"
+  },
+  "paired_inputs": true,
+  "seal": "b63a855df1ce5351f95c519c0d63a05d55f52000d4f6f50a2d166bcf44b458ce",
+  "model_hashes": "b9e45428da9e5551d65fdf1c22589d75e50f60149caa12f779242a2efb37b632",
+  "thresholds": "602cf8082adea2b67c9f3f76ef45a216ba918660f14637cbea9ac25a7bc6ae05"
+}

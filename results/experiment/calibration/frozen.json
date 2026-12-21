@@ -1,0 +1,39 @@
+{
+  "seed": 1,
+  "development_n": 50,
+  "excluded_test_n": 360,
+  "eligible": 576,
+  "n": 120,
+  "candidates": [
+    0.025,
+    0.05,
+    0.075,
+    0.1,
+    0.125,
+    0.1461181640625,
+    0.175,
+    0.2,
+    0.25,
+    0.3,
+    0.4,
+    0.5
+  ],
+  "original_threshold": 0.1461181640625,
+  "thresholds": {
+    "whole": 0.4,
+    "grid": 0.5,
+    "ocr": 0.4
+  },
+  "selection": "Highest mean development-page F1, lower threshold breaks ties",
+  "fusion_local_weight": 0.5,
+  "max_windows": 4,
+  "window_size": 512,
+  "manifest_sha256": "83ea905a2161596691fe59953d3c5becbd88c81f5b41ffa4b420c4a3b00e22bf",
+  "annotations_sha256": "c45bdd0abe7d4748d51f0eb9c351cc0a5d9608e3d4a2a10e9b0f17b956eefe78",
+  "weights_sha256": "ac1d90e329a72e0d66e8665e123a19e94bfae3209c3ef8a4f9ca3b91578c7844",
+  "primary": "calibrated OCR minus calibrated whole",
+  "secondary": "calibrated OCR minus calibrated grid",
+  "adoption": "lower 95% paired bootstrap bound of primary F1 > 0 and primary mean AP difference > 0",
+  "bootstrap_seed": 0,
+  "bootstrap_resamples": 5000
+}

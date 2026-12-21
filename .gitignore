@@ -218,3 +218,37 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# DocGuard: datasets, third-party weights and model outputs stay local
+data/
+weights/
+runs/
+*.mdb
+*.pth
+*.pth.tar
+*.th
+*.npz
+
+# Generated galleries include original document pixels.
+/results/experiment/*.jpg
+
+# Phase 2 predictions, input galleries and device state are local only.
+*.pt
+/results/full_evaluation/**/*.jpg
+/results/full_evaluation/**/*.tmp
+/results/full_evaluation/**/*.npz
+
+# Local workspace files and unpublished notebook drafts
+.DS_Store
+.obsidian/
+/local-only/
+/results/b0_*.png
+/results/b0_metrics.csv
+/results/full_evaluation/smoke/
+# Keep new runs local until selected for publication. Tracked evidence stays tracked.
+/results/full_evaluation/v1_reproduction/*/
+/results/full_evaluation/v2_deduplicated/*/
+/results/full_evaluation/comparison/*/
+!/results/full_evaluation/v1_reproduction/formal01/
+!/results/full_evaluation/v2_deduplicated/formal01/
+!/results/full_evaluation/comparison/formal01/
