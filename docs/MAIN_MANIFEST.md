@@ -1,20 +1,20 @@
-# Manifest for main
+# DocGuard publication manifest
 
-Recommended final tree for the `organize/formal01` PR against `origin/main` at `f18365cb63e94ce118afd9b4e0a35001a8f3b684`. This list includes the Phase 4 working-tree changes and this manifest. It contains 166 repository-relative files, including 115 evidence files. It describes the desired tree after merging, so the unchanged notebook requirements are included too.
+This inventory describes the local `formal01` documentation, code and evidence relative to the original notebook revision `f18365cb63e94ce118afd9b4e0a35001a8f3b684`. It lists 166 repository-relative paths, including 115 evidence files.
 
-## Review scope
+## Scope
 
-- **Code and configuration.** Keep both verifiers, both test suites, both protocols and the independent notebook and formal environments. The [report](RESULTS.md#6-what-the-audit-established) distinguishes checked outputs from claims requiring local inputs. An offline pass does not certify training on a fresh machine.
-- **Evidence.** Keep the complete 29-file pilot bundle because the formal loader and OCR checks read historical thresholds, identities and calibration records. Keep all 86 formal evidence files, including protocol-specific copies of common controls, in place for links, checksums and paired comparisons. Historical logs describe earlier observations. Some machine records are private.
-- **Existing main content.** Replace the root paths `01_doctamper_inspection.ipynb.ipynb`, `02_tsroie_masks_and_crops.ipynb`, `03_doctamper_training_and_degradation.ipynb` and `PHASE1_DATA_PREPARATION.md` with the notebook and preparation paths below. The three notebooks match the original main blobs and contain embedded outputs. Review permissions before widening access to notebook images or sample IDs. File verification does not establish redistribution rights.
+- **Code and configuration.** Two verification tools, two test suites, two protocols and separate notebook and formal environments. The [audit report](RESULTS.md#6-what-the-audit-established) explains which checks require external inputs.
+- **Evidence.** The 29 pilot files include thresholds, sample identifiers and calibration records used in formal checks. The 86 formal files include protocol-specific copies of common controls for pairing and checksums. Repeated OCR tables describe a single study.
+- **Notebooks.** The [notebook directory](../notebooks/) and [preparation notes](DATA_PREPARATION.md) use the current paths. Embedded outputs and sample identifiers require a permissions review before wider distribution.
 
-## Exclude from main
+## Outside the inventory
 
-- `results/full_evaluation/smoke/`, including all 57 archived `review01` files, and any unreviewed runs, local audit folders or replay outputs. Historical smoke checks remain accessible at [1674e5a](https://github.com/ccescaa/kyc-document-tampering-detection/tree/1674e5a87ffb8ab5598ee83f26a22207c21a6d71/results/full_evaluation/smoke/review01/). A normal merge may retain those files in earlier commits. Use a squash merge if they must stay out of main’s new commit history.
-- `local-only/1792385085.webp`, `local-only/dataset-phase1.ipynb`, `local-only/phase2-Training-DataLoader.ipynb`, all other personal drafts, `.DS_Store`, `env/`, `.venv/`, notebook checkpoints and Python caches.
-- Raw LMDBs, receipts, annotations, download archives, external model repositories, model weights, training recovery points, prediction arrays, original-image galleries, event logs, credentials and machine-specific state. Keep them outside the checkout.
+- [Archived smoke evidence](https://github.com/ccescaa/kyc-document-tampering-detection/tree/1674e5a87ffb8ab5598ee83f26a22207c21a6d71/results/full_evaluation/smoke/review01/), additional runs and local replay outputs.
+- Local drafts, virtual environments, caches, credentials and machine logs.
+- Raw datasets, annotations, third-party model repositories, weights, recovery points, prediction arrays and galleries containing original document pixels.
 
-## Exact paths to retain
+## Repository paths
 
 ### Root (7)
 

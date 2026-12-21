@@ -5,11 +5,9 @@
 
 **Main finding.** U-Net localized edits better on all three DocTamper sources. TruFor found substantially more of the edits on receipt crops, at the cost of more false alarms. JPEG recompression sharply reduced U-Net performance. These experiments measure pixel localization on edited documents. They cannot establish a rejection threshold for genuine KYC submissions.
 
-## What changed since main
+## From the notebook to the formal evaluation
 
-The comparison baseline is [main at f18365c](https://github.com/ccescaa/kyc-document-tampering-detection/tree/f18365cb63e94ce118afd9b4e0a35001a8f3b684), the source recorded in both YAML files. It contained three notebooks, preparation notes, a README, ignore rules and the notebook environment. The [notebooks](../notebooks/) retain the same bytes under clearer names. Notebook 01 explores data and crops, 02 checks TruFor on four then five images, and 03 trains U-Net and evaluates a degradation grid.
-
-The [formal pipeline](../full_eval/pipeline.py) adds reproducible splits, overlap checks, independent training, matched model inputs, threshold selection, cross-domain controls, uncertainty estimates and a published evidence bundle. [Shared code](../core/) supplies the model and metrics. The [earlier experiments](../experiments/) supply loaders, the historical TruFor threshold and receipt controls. Their 6,000/600 training/validation pilot ran for eight epochs on a different benchmark. Its 500-image TestingSet sample shares just 17 IDs with the formal grid. The historical CLI stage `all` runs the baseline and receipts. Use `full` for the formal comparison. DINOv2 appears only in the [original plan](history/PROJECT_BRIEF.md).
+[Notebook 03](../notebooks/03_doctamper_training_and_degradation.ipynb) established the U-Net training recipe and degradation grid. The [pilot](../results/experiment/LOG.md) used 6,000 training images, 600 validation images and eight epochs. Its 500-image TestingSet sample shares 17 IDs with the formal grid. The [formal pipeline](../full_eval/pipeline.py) adds two split protocols, matched detector inputs, validation-based calibration and paired comparisons. Both configurations record [the notebook revision](https://github.com/ccescaa/kyc-document-tampering-detection/tree/f18365cb63e94ce118afd9b4e0a35001a8f3b684).
 
 ## From data to frozen predictions
 
@@ -42,7 +40,7 @@ Both stored configurations match the YAML values. [Training](../full_eval/traini
 
 ## 1. Document source changes the ranking
 
-On DocTamper, the locally trained ResNet34 U-Net led on TestingSet, FCD and SCD. On edited receipt crops, pretrained TruFor led by 0.3905 pooled pixel F1. This reversal limits what the DocTamper scores can tell us about deployment on receipts.
+On DocTamper, the locally trained ResNet34 U-Net led on TestingSet, FCD and SCD. On edited receipt crops, pretrained TruFor led by 0.3905 pooled pixel F1. DocTamper performance alone therefore predicts receipt performance poorly.
 
 | V2 evaluation | Samples | U-Net pooled F1 | TruFor pooled F1 | Mean image F1 difference [95% CI] |
 |---|---:|---:|---:|---:|
@@ -51,7 +49,9 @@ On DocTamper, the locally trained ResNet34 U-Net led on TestingSet, FCD and SCD.
 | SCD | 3,000 | **0.5096** | 0.1117 | +0.0449 [0.0335, 0.0570] |
 | Edited receipt crops | 1,236 | 0.1565 | **0.5470** | −0.5357 [−0.5576, −0.5139] |
 
-Pooled F1 combines true positives, false positives and false negatives across all pixels before computing F1. Mean image F1 weights each evaluation image equally. The last column subtracts TruFor from U-Net using this second metric. The paired bootstrap draws 5,000 resamples clustered by original image hash or source receipt. Rows from the same cluster stay together.
+**Reading both tables.** Pooled F1 combines pixel counts across the sample. Mean F1 gives each image or crop equal weight. Only the final column carries a 95% confidence interval (CI). It estimates the paired difference in mean F1 (U-Net minus TruFor) on edited samples. Clean crops contribute to false-alarm analysis only. Full-page OCR uses separate receipt-level comparisons.
+
+The [paired bootstrap](../full_eval/analysis.py) draws 5,000 samples with replacement (seed 0) and reports the 2.5th and 97.5th percentiles. Each draw keeps both models and all observations from the same original image hash or source receipt together, including repeated crops. These intervals describe sampling uncertainty for the fitted models and frozen thresholds. They do not cover pooled F1, individual model scores or variation across training seeds.
 
 For comparison, the V1 fixed-threshold results below use the original overlapping split. The [paired tables](../results/full_evaluation/comparison/formal01/head_to_head.csv) also report all ten grid conditions for each protocol.
 
@@ -64,7 +64,7 @@ For comparison, the V1 fixed-threshold results below use the original overlappin
 
 On V2 edited receipt crops, U-Net had high pooled precision (0.8238) and low recall (0.0865). TruFor reached 0.4148 precision and 0.8030 recall. The [V2 summary](../results/full_evaluation/v2_deduplicated/formal01/summary.csv) gives pooled IoU of 0.0849 versus 0.3765 and pooled AP of 0.2185 versus 0.6911, respectively. On TestingSet the corresponding IoU values were 0.4988 versus 0.0479 and AP was 0.6715 versus 0.0433.
 
-[Paired intervals](../full_eval/analysis.py) use seed 0 and the 2.5th and 97.5th percentiles. They quantify variation across sampled clusters conditional on these trained models. They do not measure variation across training seeds. In `drops.csv`, positive means original minus degraded is positive. In `paired_ci.csv`, negative change indicates a decline.
+A performance decline has opposite signs in the two exports. `drops.csv` subtracts degraded from original, while `paired_ci.csv` subtracts original from degraded.
 
 ![Domain comparison](../results/full_evaluation/v2_deduplicated/formal01/figures/domains.png)
 
@@ -107,6 +107,8 @@ The following cases rank images by the sum of the two fixed-threshold F1 scores.
 
 This separate TruFor experiment scores full receipts. Thresholds were chosen on 50 development pages. The 120 holdout pages were disjoint from development and test by file hash. The 360 test pages had already been examined in the pilot, so the holdout is the stronger check on calibration. Both protocols reuse this study. Timing comes from the historical cache.
 
+The [pilot](../results/experiment/LOG.md) and [formal analysis](../results/full_evaluation/v2_deduplicated/formal01/ocr_ci.csv) use the same receipt cohorts. Differences in bootstrap implementation and resampling order can shift interval endpoints in the fourth decimal place.
+
 | Method | Test AP | Test F1 at 0.146118 | Calibrated threshold | Test F1 | Holdout F1 | Test seconds/page |
 |---|---:|---:|---:|---:|---:|---:|
 | Whole | 0.5594 | 0.4576 | 0.40 | 0.5305 | 0.5034 | 4.38 |
@@ -124,12 +126,7 @@ OCR windows covered 80.3% of edited pixels on the test set versus 59.0% for grid
 
 ## 6. What the audit established
 
-Run both commands from the repository root. The first uses only Python 3.12’s standard library. The second uses the project’s Python dependencies, including NumPy, PyYAML, OpenCV and the LMDB binding. Neither opens the original databases or requires a GPU.
-
-```bash
-python verify_publication.py
-python -m full_eval.audit_publication
-```
+The [verification guide](REPRODUCE.md) separates standard-library checks from the statistical audit. Both use the published files without GPU inference.
 
 | Evidence | What can be checked |
 |---|---|
@@ -146,39 +143,14 @@ python -m full_eval.audit_publication
 - **Source identity.** At [1674e5a](https://github.com/ccescaa/kyc-document-tampering-detection/tree/1674e5a87ffb8ab5598ee83f26a22207c21a6d71), the stored data and training fingerprints reproduce from Git blobs. The inference fingerprint matches when the original root-level `benchmark.py` uses CRLF line endings. Its LF Git blob gives a different fingerprint. The reorganized imports and paths also change code hashes. Use a fresh run ID. The published hashes describe the historical run.
 - **Interpretation.** Exact-byte deduplication covers the sampled roles only. The historical TruFor threshold comes from a different 200-image development sample. The published IDs alone cannot prove full hash separation for that historical sample. V2 primary scoring avoids dependence on that threshold. The two full-page OCR tables repeat one experiment. Counting them twice would overstate the evidence.
 
-## 7. Reproduce or extend the experiment
+## 7. Conclusion
 
-Follow the [environment setup, external files and complete PowerShell commands](REPRODUCE.md#measured-environment) before attempting a rerun. The recorded machine used Python 3.12.6, PyTorch 2.5.1+cu121, torchvision 0.20.1+cu121, LMDB 3.0.0 and an RTX 4060 Laptop GPU with 8,188 MiB and driver 616.56. The recorded OpenCV package and later imported binary versions differ. The exact training-time binary is unknown. The logger needs `nvidia-smi` even for data preparation. Windows paths below are examples.
+Detector rankings depended on the document source. U-Net led on DocTamper but lost much of its advantage under compression, especially when measured per image. TruFor localized more edits on receipt crops and flagged more unedited pixels. Calibrated OCR windows improved mean full-page F1 on the receipt test set. These findings support evaluating localization and false alarms separately on the intended document population.
 
-After installing [the formal dependencies](../requirements-formal01.txt), supplying TrainingSet, T-SROIE, TruFor and the encoder, run the following in a fresh clone. Keep the receipt cache setup because formal diagnostics depend on it.
+## 8. Reproduction and next steps
 
-```powershell
-$root = "D:/DocGuard_data"
-python docguard.py prepare --root $root --run-id data02
-python docguard.py audit --root $root --run-id data02
-$prior = Join-Path $root "receipt_reproduction"
-if (!(Test-Path $prior)) { Copy-Item -Recurse results/experiment $prior }
-python docguard.py receipts --root $root --out $prior
-python docguard.py calibration --root $root --out $prior
-python docguard.py smoke --root $root --run-id review02 --protocol both
-python docguard.py smoke --root $root --run-id review02 --protocol both --replay
-```
-
-Inspect the smoke checks before approving the full run. Keep both protocols for the final cross-check and V2 case maps.
-
-```powershell
-python docguard.py full --root $root --run-id formal02 --protocol both --approve-full
-python docguard.py status --root $root --run-id formal02
-python -m full_eval.crosscheck --root $root --run-id formal02
-python -m full_eval.case_maps --root $root --run-id formal02
-```
-
-The formal CLI writes tables under `results/full_evaluation/<protocol>/<run-id>/` and keeps working manifests, checkpoints and caches in `ROOT/runs/full_evaluation/`. The offline checks above always examine the published `formal01` bundle. Compare a new run by sample keys and hashes before interpreting score changes.
-
-## 8. Next steps
+The [reproduction guide](REPRODUCE.md) lists the measured environment, external inputs and commands for a fresh run. The exact OpenCV binary used during training remains uncertain.
 
 1. Evaluate on independently collected pristine and edited documents with realistic capture and compression. Measure page-level false alarms and missed edits by document type.
 2. Check near-duplicates and shared templates before splitting. Repeat training across seeds and isolate deduplication by holding evaluation and threshold policy constant.
 3. Publish per-image confusion counts, pooled histograms, validation sweeps and the imported OpenCV binary identity for future runs. These would make more results independently reproducible without distributing original images.
-
-See the [manifest for main](MAIN_MANIFEST.md) for the exact proposed PR contents and exclusions.

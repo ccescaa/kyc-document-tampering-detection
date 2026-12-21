@@ -240,6 +240,7 @@ runs/
 
 # Local workspace files and unpublished notebook drafts
 .DS_Store
+.obsidian/
 /local-only/
 /results/b0_*.png
 /results/b0_metrics.csv

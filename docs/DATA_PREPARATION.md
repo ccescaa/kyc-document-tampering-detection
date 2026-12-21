@@ -1,28 +1,17 @@
 # Exploratory data preparation
 
-This phase covers the exploratory analysis, structural verification, and initial preprocessing of the document tampering datasets used in the project (**DocTamper** and **Tampered-SROIE**).
+[Notebook 01](../notebooks/01_doctamper_and_tsroie_preparation.ipynb) contains the original DocTamper inspection and Tampered-SROIE (T-SROIE) crop preparation. The [reproduction guide](REPRODUCE.md#external-inputs) lists the current external paths and dependencies.
 
----
+## DocTamper
 
-## 1. Objectives
-* Inspect the internal storage structure, key-value schemas, and image formats of the **DocTamper** LMDB archives.
-* Analyze **Tampered-SROIE (tSROIE)** annotations and generate pixel-level tampering masks and image crops suitable for model training and evaluation.
-* Establish clean, reproducible data pipelines in preparation for baseline modeling in Phase 2.
+The notebook opened the TrainingSet, TestingSet, FCD and SCD LMDB databases in read-only mode. It inspected record counts, key formats such as `image-000000000` and matching `label-000000000`, and sample decodes into 512 × 512 × 3 arrays.
 
----
+The exploratory survey sampled up to 2,000 records per source with seed 0. The [formal scanner](../full_eval/data.py) samples separately with seed 42 and explicitly converts OpenCV BGR to RGB. The [data audit](DATA_AUDIT.md) documents formal sample sizes and split membership. Example decodes establish no guarantee about unsampled records.
 
-## 2. Deliverables & Notebooks
+## T-SROIE
 
-### [Notebook 01](../notebooks/01_doctamper_and_tsroie_preparation.ipynb) — DocTamper LMDB Analysis
-* **Environment & Dependencies:** Configured LMDB reading support (`lmdb`, `numpy`, `cv2`/`PIL`) to parse read-only database environments.
-* **Split Verification:** Audited the available dataset splits (`DocTamperV1-TrainingSet`, `DocTamperV1-TestingSet`, `DocTamperV1-FCD`, `DocTamperV1-SCD`).
-* **Schema & Key-Value Decoding:** Inspected LMDB cursor entries and key naming conventions (e.g., `image-000000000`), checking sample counts and decoding examples into 512 × 512 × 3 arrays. Notebook 01 surveys up to 2,000 records per source with seed 0. The [formal scanner](../full_eval/data.py) separately samples with seed 42 and explicitly converts OpenCV BGR to RGB. See the [formal splits](DATA_AUDIT.md).
+Notebook 01 rasterized only the first polygon of each category-2 annotation. The [formal mask generator](../full_eval/data.py#L178-L179) rasterizes every polygon in each such annotation. The masks can therefore differ for multi-polygon annotations. Preparation extracted matching 512 × 512 image and mask crops at native resolution. Crop offsets follow an eight-pixel grid. The [formal evaluation](RESULTS.md#from-data-to-frozen-predictions) preserves repeated draws and separates positive crops from clean regions of edited receipts.
 
-### T-SROIE masks and crops (later cells of notebook 01)
-* **Annotation Parsing:** Extracted tampered region coordinates and segmentation polygons from the Tampered-SROIE dataset.
-* **Binary Mask Generation:** Converted region annotations into pixel-level binary ground-truth masks highlighting manipulated areas on receipts/documents.
-* **Patch & Crop Extraction:** Generated standardized image crops alongside their corresponding mask crops to handle varying document resolutions and preserve local tampering artifacts.
+## Subsequent experiments
 
-### TruFor smoke run
-
-The file [Notebook 02](../notebooks/02_trufor_smoke_test.ipynb) contains the original four-image inference check and five additional images scored against their masks.
+[Notebook 02](../notebooks/02_trufor_smoke_test.ipynb) checked TruFor inference on four images and scored five additional images against their masks. [Notebook 03](../notebooks/03_doctamper_training_and_degradation.ipynb) records U-Net training and the degradation grid. The [pilot log](../results/experiment/LOG.md) covers the separate baseline and receipt experiments.

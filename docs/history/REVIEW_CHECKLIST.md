@@ -4,9 +4,9 @@
 
 ## Three decisions to review first
 
-1. **Use V2 for the primary results.** V1 reconstructs our teammate’s code. The original training set and TestingSet shared 157 image hashes. V2 keeps the same test inputs and reduces the training set to 16,883 images and the validation pool to 1,966. Validation uses the first 1,000 images. See the [data audit](../DATA_AUDIT.md).
+1. **Use V2 for the primary results.** V1 reconstructs the original notebook procedure. The original training set and TestingSet shared 157 image hashes. V2 keeps the same test inputs and reduces the training set to 16,883 images and the validation pool to 1,966. Validation uses the first 1,000 images. See the [data audit](../DATA_AUDIT.md).
 2. **Report the threshold policies separately.** The [V1 configuration](../../configs/reproduction.yaml) keeps the historical TruFor threshold and reports U-Net at both its validation-selected threshold and 0.50. The [V2 configuration](../../configs/deduplicated.yaml) selects a threshold for each model on the same validation samples and records the historical TruFor threshold for comparison. Thresholds remain fixed during testing.
-3. **Train locally if our teammate’s files are unavailable.** If the 5 Kaggle files arrive before launch, place them in `D:/DocGuard_data/peer_phase2/` or specify their location with `--peer-dir`. The program checks manifest row order, `split_keys`, `grid_keys`, the 12-epoch log, model architecture and validation scores. Only V1 can load our teammate’s weights. A validation mismatch stops the run and logs the reason. At review time the directory was absent, so both protocols defaulted to 12 epochs of local training each.
+3. **Training fallback.** Only V1 supported imported Kaggle weights. Import required matching manifest order, split and grid keys, a 12-epoch history, compatible architecture and matching validation scores. The original files were unavailable at review, so both protocols defaulted to 12 epochs of independent training.
 
 ## Acceptance checks
 
@@ -33,6 +33,6 @@
 - This work used about 16 GiB of additional storage, including 6.4 GB of compressed archives, the extracted databases, and checkpoints and caches for both smoke runs. About 86 GiB remained on drive D.
 - Each formal protocol has 20,000 degradation records and 21,774 cross-domain records. Training and validation are counted separately. The original grid images also appear in the cross-domain table. Predictions are reused by input hash, so the 83,548 evaluation records across both protocols need fewer than 83,548 inference passes.
 - Average smoke cache sizes suggest that formal inference will require about 22 GiB of additional space. Reserve 35–45 GiB for inference, recovery points, best weights saved across epochs, logs and temporary files. Historical training times per epoch and measured smoke inference and OCR times suggest 3–5 hours for a complete local run. External power, GPU load and disk throughput can affect runtime.
-- At review time, full runtime, formal multiprocess data loading, importing our teammate’s weights and checking all 480 historical receipts remained untested. The smoke checks covered only 4 full pages per cohort. The full run will check thresholds on 50 development pages and verify 360 test receipts and 120 independent validation receipts. If data or weights change, preserve the current version and use a new run ID.
+- At review time, full runtime, formal multiprocess data loading, importing the original Kaggle weights and checking all 480 historical receipts remained untested. The smoke checks covered only 4 full pages per cohort. The planned full run would check thresholds on 50 development pages and verify 360 test receipts and 120 independent validation receipts. If data or weights change, preserve the current version and use a new run ID.
 
 To reproduce the experiment in a new environment, follow the [run instructions](../REPRODUCE.md).
